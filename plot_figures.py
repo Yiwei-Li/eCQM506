@@ -932,8 +932,11 @@ def main():
     output_dir, show_values = args.output_dir, args.show_values
     plot_original_listed_medications(encounters, discharge_years, output_dir, show_values)
     plot_original_prescribing_patterns(encounters, discharge_years, output_dir, show_values)
-    plot_retained_prescribing_patterns(retained, discharge_years, output_dir, show_values)
-    plot_retained_listed_medications(retained, discharge_years, output_dir, show_values)
+    if encounters["candidate_type"].eq("not flagged").any():
+        plot_retained_prescribing_patterns(retained, discharge_years, output_dir, show_values)
+        plot_retained_listed_medications(retained, discharge_years, output_dir, show_values)
+    else:
+        print("Skipped the two retained-cohort breakdowns because all encounters were flagged.")
     plot_quarterly_counts(quarter_summary, output_dir, show_values)
     plot_quarterly_composition(quarter_summary, output_dir, show_values)
     plot_prescription_spans(medications, output_dir, show_values)

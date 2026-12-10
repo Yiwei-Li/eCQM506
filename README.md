@@ -1,23 +1,31 @@
-# eCQM506 discharge prescribing figures
+# eCQM506 analysis code and results
 
-Python reference code for reproducing the discharge prescribing figures, from the original cohort overview through **Admission Med Recon - Discharge Med Match**. The prescribing patterns are exploratory indicators. Admission medication reconciliation (MRA) correspondence alone cannot establish home use or continuation at discharge.
+Python reference code for reproducing the figures. The prescribing patterns are exploratory indicators. Admission medication reconciliation (MRA) correspondence alone cannot establish home use or continuation at discharge using the data we have.
 
 ## Figure guide
 
 These previews use aggregate project results. Numeric axis scales, count and percentage annotations, and cohort totals are hidden. Clinical categories, years and quarters, relative magnitudes, and group order are visible. Both prescriber charts use the same display aliases.
 
-[Cohort and prescribing trends](#cohort-and-prescribing-trends) · [Prescription timing](#prescription-timing) · [Multi-strength opioid review](#multi-strength-opioid-review) · [Discharge units](#discharge-units) · [Admission medication reconciliation](#admission-medication-reconciliation) · [Run locally](#run-locally)
+**Contents**
+
+- [Cohort and prescribing trends](#cohort-and-prescribing-trends)
+- [Prescription timing](#prescription-timing)
+- [Multi-strength opioid review](#multi-strength-opioid-review)
+- [Discharge units](#discharge-units)
+- [Admission medication reconciliation](#admission-medication-reconciliation)
+- [Run locally](#run-locally)
+
 
 ### Cohort and prescribing trends
 
 | Figure preview | How to read it |
 | --- | --- |
-| [<img src="figures/original_listed_medications_by_discharge_year.png" alt="Listed medications per encounter" width="1000">](figures/original_listed_medications_by_discharge_year.png) | **Listed medications per encounter**<br>Counts supplied encounters by number of populated slots and discharge year.<br>[View Python code](plot_figures.py#L229 "plot_original_listed_medications") |
-| [<img src="figures/original_prescribing_patterns_by_discharge_year.png" alt="Observed prescribing patterns by discharge year" width="1000">](figures/original_prescribing_patterns_by_discharge_year.png) | **Observed prescribing patterns by discharge year**<br>Counts supplied encounters by discharge year and observed pattern, including encounters outside the candidate criteria.<br>[View Python code](plot_figures.py#L243 "plot_original_prescribing_patterns") |
-| [<img src="figures/yearly_prescribing_patterns.png" alt="Retained prescribing patterns by discharge year" width="1000">](figures/yearly_prescribing_patterns.png) | **Retained prescribing patterns by discharge year**<br>Counts retained encounters by observed pattern and discharge year.<br>[View Python code](plot_figures.py#L257 "plot_retained_prescribing_patterns") |
-| [<img src="figures/retained_listed_medications_by_discharge_year.png" alt="Listed medications in the retained cohort" width="1000">](figures/retained_listed_medications_by_discharge_year.png) | **Listed medications in the retained cohort**<br>Counts retained encounters by number of populated slots and discharge year.<br>[View Python code](plot_figures.py#L272 "plot_retained_listed_medications") |
-| [<img src="figures/quarterly_prescribing_counts.png" alt="Prescribing pattern counts by quarter" width="1000">](figures/quarterly_prescribing_counts.png) | **Prescribing pattern counts by quarter**<br>Shows one time series per observed pattern, using retained encounters per discharge quarter.<br>[View Python code](plot_figures.py#L296 "plot_quarterly_counts") |
-| [<img src="figures/quarterly_prescribing_composition.png" alt="Prescribing pattern composition by quarter" width="1000">](figures/quarterly_prescribing_composition.png) | **Prescribing pattern composition by quarter**<br>Divides each pattern count by all retained encounters in the same discharge quarter.<br>[View Python code](plot_figures.py#L325 "plot_quarterly_composition") |
+| [<img src="figures/original_prescribing_patterns_by_discharge_year.png" alt="Observed prescribing patterns by discharge year" width="1000">](figures/original_prescribing_patterns_by_discharge_year.png) | **Observed prescribing patterns by discharge year**<br>Counts supplied encounters by discharge year and observed failure pattern. Also checks for encounters that do not meet the failure criteria.<br>[View Python code](plot_figures.py#L243 "plot_original_prescribing_patterns") |
+| [<img src="figures/original_listed_medications_by_discharge_year.png" alt="Listed medications per encounter" width="1000">](figures/original_listed_medications_by_discharge_year.png) | **Listed medications per encounter**<br>Counts supplied encounters by number of presribed discharge medications and discharge year.<br>[View Python code](plot_figures.py#L229 "plot_original_listed_medications") |
+| [<img src="figures/yearly_prescribing_patterns.png" alt="Retained prescribing patterns by discharge year" width="1000">](figures/yearly_prescribing_patterns.png) | **Observed prescribing patterns by discharge year in the retained cohort [Optional]**<br>Counts retained encounters by observed pattern and discharge year. Retained encounters are all the encounters that meet the failure criteria. This plot will not show if all encounters in the supplied data meet the failure criteria.<br>[View Python code](plot_figures.py#L257 "plot_retained_prescribing_patterns") |
+| [<img src="figures/retained_listed_medications_by_discharge_year.png" alt="Listed medications in the retained cohort" width="1000">](figures/retained_listed_medications_by_discharge_year.png) | **Listed medications per encounter in the retained cohort [Optional]**<br>Counts retained encounters by number of presribed discharge medications and discharge year. Retained encounters are all the encounters that meet the failure criteria. This plot will not show if all encounters in the supplied data meet the failure criteria.<br>[View Python code](plot_figures.py#L272 "plot_retained_listed_medications") |
+| [<img src="figures/quarterly_prescribing_counts.png" alt="Prescribing pattern counts by quarter" width="1000">](figures/quarterly_prescribing_counts.png) | **Prescribing pattern counts by quarter**<br>Shows the counts of each observed pattern by discharge quarter.<br>[View Python code](plot_figures.py#L296 "plot_quarterly_counts") |
+| [<img src="figures/quarterly_prescribing_composition.png" alt="Prescribing pattern composition by quarter" width="1000">](figures/quarterly_prescribing_composition.png) | **Prescribing pattern composition by quarter**<br>Shows the percentages of each observed pattern by discharge quarter.<br>[View Python code](plot_figures.py#L325 "plot_quarterly_composition") |
 
 ### Prescription timing
 
@@ -46,7 +54,7 @@ These previews use aggregate project results. Numeric axis scales, count and per
 
 | Figure preview | How to read it |
 | --- | --- |
-| [<img src="figures/mra_slot_correspondence.png" alt="Admission Med Recon - Discharge Med Match" width="1500">](figures/mra_slot_correspondence.png) | **Admission Med Recon - Discharge Med Match**<br>Assigns one best evidence category to each listed discharge medication slot in the retained cohort. Encounters without admission medication reconciliation are reported separately.<br>[View Python code](plot_figures.py#L844 "plot_mra_slot_correspondence") |
+| [<img src="figures/mra_slot_correspondence.png" alt="Admission Med Recon - Discharge Med Match" width="1505">](figures/mra_slot_correspondence.png) | **Admission Med Recon - Discharge Med Match**<br>Assigns one best evidence category to each listed discharge medication slot in the retained cohort. Encounters without admission medication reconciliation are reported separately.<br>[View Python code](plot_figures.py#L844 "plot_mra_slot_correspondence") |
 
 ## Run locally
 
@@ -57,12 +65,12 @@ Use authorized copies of the discharge extract and admission medication reconcil
 | Workbook | Required column names | Expected values |
 | --- | --- | --- |
 | `ECQM.xlsx` | `DeID_ENCOUNTER_NUMBER` | One row per encounter. Use the same coded encounter key in both files. Store keys as text when leading zeros matter. |
-| `ECQM.xlsx` | `ADMIT_DATE`, `DISCHARGE_DATE` | Excel dates or parseable date text. Every encounter needs a discharge date. |
-| `ECQM.xlsx` | `Att_Phys_Specialty`, `DISCHARGE_UNIT` | Attending specialty and discharge unit. Blank values appear in a separate category. |
-| `ECQM.xlsx` | `MEDICATION1`, `MEDICATION2`, `MEDICATION3` | One medication name per slot, including strength and formulation when documented. For prescription timing, append a creation timestamp such as `MM/DD/YYYY HH:MM` or `MM/DD/YYYY HH:MM:SS` to the medication text. Empty slots may be blank. Timing requires timestamps for all listed slots in an encounter. |
-| `ECQM.xlsx` | `PRESCRIBER1`, `PRESCRIBER2`, `PRESCRIBER3` | Coded prescriber for the matching medication slot. Missing values may be blank. |
+|  | `ADMIT_DATE`, `DISCHARGE_DATE` | Excel dates or parseable date text. Every encounter needs a discharge date. |
+|  | `Att_Phys_Specialty`, `DISCHARGE_UNIT` | Attending specialty and discharge unit. Blank values appear in a separate category. |
+|  | `MEDICATION1`, `MEDICATION2`, `MEDICATION3` | One medication name per slot, including strength and formulation when documented. For prescription timing, append a creation timestamp such as `MM/DD/YYYY HH:MM` or `MM/DD/YYYY HH:MM:SS` to the medication text. Empty slots may be blank. Timing requires timestamps for all listed slots in an encounter. |
+|  | `PRESCRIBER1`, `PRESCRIBER2`, `PRESCRIBER3` | Coded prescriber for the matching medication slot. Missing values may be blank. |
 | `MRA.xlsx` | `DeID_ENCOUNTER_NUMBER` | Coded encounter key from the same key set as the discharge export. Multiple MRA rows per encounter are expected. |
-| `MRA.xlsx` | `ORDER_MNEMONIC`, `CLINICAL_DISPLAY_LINE`, `RECON_ORDER_ACTION_MEAN` | Medication or order name, narrative order details, and reconciliation action. |
+|  | `ORDER_MNEMONIC`, `CLINICAL_DISPLAY_LINE`, `RECON_ORDER_ACTION_MEAN` | Medication or order name, narrative order details, and reconciliation action. |
 
 ### Step 2. Put the files in the data folder
 
