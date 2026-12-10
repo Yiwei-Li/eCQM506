@@ -853,12 +853,12 @@ def plot_mra_slot_correspondence(admissions, medications, output_dir, show_value
 
     correspondence_labels = {
         "Product attributes concordant": "Strict product match",
-        "Strength/form concordant; other detail unresolved": "Other primary product match",
-        "Dose number agrees; product strength unknown": "Dose number agrees, strength unknown",
-        "Same ingredient; detail unresolved": "Same ingredient, detail unresolved",
-        "Only attribute-conflicting candidates": "Same ingredient, details conflict",
-        "No same-group MRA record": "Ingredient not found in MRA",
-        "No MRA encounter": "No MRA for this encounter",
+        "Strength/form concordant; other detail unresolved": "Same strength, form, and route",
+        "Dose number agrees; product strength unknown": "Dose number matches,\nproduct strength unclear",
+        "Same ingredient; detail unresolved": "Same ingredient,\nnot enough detail",
+        "Only attribute-conflicting candidates": "Same ingredient,\nconflicting details",
+        "No same-group MRA record": "Ingredient missing from\nadmission list",
+        "No MRA encounter": "No admission medication list",
     }
     counts = correspondence.value_counts().reindex(list(correspondence_labels), fill_value=0)
     assert counts.sum() == len(correspondence)
@@ -866,9 +866,7 @@ def plot_mra_slot_correspondence(admissions, medications, output_dir, show_value
     # PNG: mra_slot_correspondence.png — exclusive evidence categories.
     # Blue marks product correspondence; gray marks incomplete detail; plum marks conflict.
     with plt.rc_context(PLOT_STYLE):
-        fig, ax = plt.subplots(figsize=(8, 4))
-        ax.set_facecolor("#FBF8F2")
-        ax.tick_params(axis="both", labelsize=10, length=0, pad=8)
+        fig, ax = plt.subplots(figsize=(8.8, 5.0))
         colors = ["#3B78B8", "#688DAE", "#9BAFC0", "#BCC2C7", "#5D2E46", "#9B778A", "#D5D0C8"]
         ax.axhspan(-0.48, 1.48, color="#3B78B8", alpha=0.06, zorder=0)
         bars = ax.barh(np.arange(len(counts)), counts, height=0.55, color=colors, zorder=2)
@@ -880,12 +878,15 @@ def plot_mra_slot_correspondence(admissions, medications, output_dir, show_value
         ax.set_yticks(np.arange(len(counts)), list(correspondence_labels.values()))
         ax.invert_yaxis()
         ax.set_xlim(0, max(1, counts.max()) * (1.35 if show_values else 1.05))
-        ax.set_xlabel("Medication entries" + (f" (N={len(correspondence):,})" if show_values else ""), fontsize=12)
-        fig.suptitle("Admission Med Recon - Discharge Med Match", x=0.045, y=0.92, ha="left", fontsize=15)
-        ax.tick_params(length=0, pad=8, labelsize=10)
+        ax.set_xlabel(
+            "Discharge medication entries" + (f" (N={len(correspondence):,})" if show_values else ""),
+            fontsize=12,
+        )
+        fig.suptitle("Discharge medications and the admission list", x=0.055, y=0.94, ha="left", fontsize=16)
+        ax.tick_params(length=0, pad=8, labelsize=11)
         ax.grid(axis="x", alpha=0.07, color="#24364B", zorder=0)
         ax.spines[["top", "right", "bottom", "left"]].set_visible(False)
-        fig.subplots_adjust(left=0.44, right=0.97, top=0.80, bottom=0.18)
+        fig.subplots_adjust(left=0.37, right=0.97, top=0.84, bottom=0.14)
     save_figure(fig, output_dir, "mra_slot_correspondence.png", show_values=show_values, value_axis='x')
 
 
@@ -895,8 +896,8 @@ def main():
                         help="Discharge workbook. Defaults to data/ECQM.xlsx.")
     parser.add_argument("--mra", type=Path, default=ROOT / "data/MRA.xlsx",
                         help="Admission reconciliation workbook. Defaults to data/MRA.xlsx.")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/figures",
-                        help="Directory for the generated PNGs.")
+    parser.add_argument("--output-dir", type=Path,
+                        help="Directory for PNGs. Defaults to outputs/preview, or outputs/figures with --show-values.")
     parser.add_argument("--show-values", action="store_true",
                         help="Show numerical values and coded prescribers for internal use.")
     args = parser.parse_args()
@@ -928,8 +929,9 @@ def main():
         ])
     staff_panels = np.array_split(np.arange(len(prescriber_counts)), 4)
 
-    args.output_dir.mkdir(parents=True, exist_ok=True)
-    output_dir, show_values = args.output_dir, args.show_values
+    show_values = args.show_values
+    output_dir = args.output_dir or ROOT / "outputs" / ("figures" if show_values else "preview")
+    output_dir.mkdir(parents=True, exist_ok=True)
     plot_original_listed_medications(encounters, discharge_years, output_dir, show_values)
     plot_original_prescribing_patterns(encounters, discharge_years, output_dir, show_values)
     if encounters["candidate_type"].eq("not flagged").any():
